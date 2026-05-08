@@ -8,6 +8,8 @@ dependencies = [
   "psycopg[binary]>=3.2",
   "typer>=0.12",
   "python-dotenv>=1.0",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
 ]
 
 [project.optional-dependencies]
@@ -20,6 +22,7 @@ notebook = [
 
 [project.scripts]
 prop13-ingest = "prop13.ingest.cli:app"
+prop13-api = "prop13.api.main:run"
 
 [build-system]
 requires = ["hatchling"]
