@@ -45,7 +45,7 @@ SELECT id, county, apn, address, use_description,
 @app.get("/api/parcels")
 def parcels_in_bbox(
     bbox: str = Query(..., description="minLon,minLat,maxLon,maxLat (WGS84)"),
-    limit: int = Query(5000, ge=1, le=10000),
+    limit: int = Query(10000, ge=1, le=50000),
 ) -> dict:
     min_lon, min_lat, max_lon, max_lat = _parse_bbox(bbox)
     with db.connect() as conn, conn.cursor(row_factory=dict_row) as cur:
